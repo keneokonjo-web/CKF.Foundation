@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://ckffoundation.vercel.app/assets/og-image.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<script>/* apply the saved colour theme before the page paints (no flash) */try{if(localStorage.getItem('ckf_theme')==='purple'){document.documentElement.setAttribute('data-theme','purple');}}catch(e){}</script>
+<link rel="icon" id="favicon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
@@ -20,7 +21,7 @@
 <a class="sr" href="#main" data-t="skip">Skip to content</a>
 
 <header class="hd" id="hd">
-  <a class="brand" href="#top" data-tattr='{"aria-label":"brand.home"}' aria-label="CKF Foundation, home"><span class="b"><img src="assets/brand/ckf-seal.svg" alt="" width="58" height="58"></span><span><b>CKF</b><small>FOUNDATION</small></span></a>
+  <a class="brand" href="#top" data-tattr='{"aria-label":"brand.home"}' aria-label="CKF Foundation, home"><span class="b seal" aria-hidden="true"></span><span><b>CKF</b><small>FOUNDATION</small></span></a>
   <nav class="nav" aria-label="Primary" data-tattr='{"aria-label":"nav.primary"}'>
     <a href="#who" data-t="nav.about">About</a><a href="#pillars" data-t="nav.work">Our work</a><a href="#where" data-t="nav.where">Where we work</a><a href="#board" data-t="nav.trustees">Trustees</a><a href="#join" data-t="nav.contact">Contact</a><a class="give" href="#join" data-interest="Give" data-t="nav.give">Give</a><button type="button" class="langbtn" data-lang-toggle data-tattr='{"aria-label":"lang.label"}' aria-label="Language"><span class="l-en">EN</span><span class="l-ig">IG</span></button>
   </nav>
@@ -43,7 +44,7 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wm" aria-hidden="true"><img src="assets/brand/ckf-seal.svg" alt="" width="800" height="800"></div>
+  <div class="wm seal" aria-hidden="true"></div>
   <h1 aria-label="Education. Health. Opportunity." data-tattr='{"aria-label":"hero.aria"}'>
     <span class="ln"><span data-t="hero.e">Education.</span></span><span class="ln"><span data-t="hero.h">Health.</span></span><span class="ln"><span data-t="hero.o">Opportunity.</span></span>
   </h1>
@@ -90,14 +91,14 @@
     <div class="mapwrap" data-reveal style="--d:120">
       <div class="chips" role="group" aria-label="Map view" data-tattr='{"aria-label":"map.view"}'><button type="button" data-view="nigeria" aria-pressed="true" data-t="map.ng">Nigeria</button><button type="button" data-view="delta" aria-pressed="false" data-t="map.de">Delta State</button></div>
       <div class="map" id="map" data-view="nigeria">
-        <div class="m n"><img src="assets/map/nigeria-dots.svg" alt="Dotted map of Nigeria with Delta State highlighted in dark green" data-tattr='{"alt":"alt.mapng"}' loading="lazy"></div>
-        <div class="m d"><img src="assets/map/delta-dots.svg" alt="Dotted map of Delta State with the Ogwashi-Ukwu area highlighted" data-tattr='{"alt":"alt.mapde"}' loading="lazy" style="object-fit:contain"></div>
+        <div class="m n" role="img" aria-label="Dotted map of Nigeria with Delta State highlighted" data-tattr='{"aria-label":"alt.mapng"}'></div>
+        <div class="m d" role="img" aria-label="Dotted map of Delta State with the Ogwashi-Ukwu area highlighted" data-tattr='{"aria-label":"alt.mapde"}'></div>
         <div class="pin" id="pin" style="left:32.9%;top:80.1%"><span class="dot"></span>
           <button type="button" class="pill" id="pillBtn" aria-expanded="false" aria-controls="pinNote"><span>Ogwashi-Ukwu</span><span class="pl" aria-hidden="true">+</span></button>
           <div class="note" id="pinNote" role="note" data-t="map.note">Our home community in Delta State, Nigeria.</div>
         </div>
       </div>
-      <div class="legend"><span><i style="background:#2F4B2A"></i><em data-t="map.de">Delta State</em></span><span><i style="background:#8FB07A"></i><em data-t="map.nb">Neighbouring states</em></span><span><i style="background:#D6E5CB"></i><em data-t="map.rest">Rest of Nigeria</em></span></div>
+      <div class="legend"><span><i style="background:var(--forest)"></i><em data-t="map.de">Delta State</em></span><span><i style="background:var(--map-mid)"></i><em data-t="map.nb">Neighbouring states</em></span><span><i style="background:var(--map-pale)"></i><em data-t="map.rest">Rest of Nigeria</em></span></div>
     </div>
   </div>
 </section>
@@ -135,22 +136,36 @@
 
 <footer class="ft">
   <div class="ft-grid">
-    <div><a class="brand" href="#top"><span class="b"><img src="assets/brand/ckf-seal.svg" alt="" width="96" height="96"></span><span><b>CKF</b><small>FOUNDATION</small></span></a><p class="small" data-t="ft.small">The Obi (Prof.) Chukuka Okonjo and Prof. Kamene Okonjo Foundation.<br>Education. Health. Opportunity. A legacy that lives on.</p></div>
+    <div><a class="brand" href="#top"><span class="b seal" aria-hidden="true"></span><span><b>CKF</b><small>FOUNDATION</small></span></a><p class="small" data-t="ft.small">The Obi (Prof.) Chukuka Okonjo and Prof. Kamene Okonjo Foundation.<br>Education. Health. Opportunity. A legacy that lives on.</p></div>
     <div><h4 data-t="ft.explore">Explore</h4><ul><li><a href="#who" data-t="nav.about">About</a></li><li><a href="#pillars" data-t="nav.work">Our work</a></li><li><a href="#where" data-t="nav.where">Where we work</a></li><li><a href="#board" data-t="menu.board">Board of Trustees</a></li></ul></div>
     <div><h4 data-t="ft.get">Get involved</h4><ul><li><a href="#join" data-interest="Give" data-t="opt.give">Give</a></li><li><a href="#join" data-interest="Volunteer" data-t="opt.volunteer">Volunteer</a></li><li><a href="#join" data-interest="Partner" data-t="opt.partner">Partner</a></li></ul></div>
     <div><h4 data-t="ft.contact">Contact</h4><ul><li><a href="mailto:ckfoundationglobal@gmail.com">ckfoundationglobal@gmail.com</a></li><li data-t="ft.addr1">Ogwashi-Ukwu, Delta State</li><li data-t="ft.addr2">Nigeria</li><li><a href="#join" data-t="ft.msg">Send us a message</a></li></ul></div>
   </div>
-  <span class="giant" aria-hidden="true"><img src="assets/brand/ckf-seal.svg" alt="" width="620" height="620"></span>
+  <span class="giant seal" aria-hidden="true"></span>
   <div class="base"><span data-t="ft.base1">© CKF Foundation. Registered details to be added.</span><span data-t="ft.base2">Photo of Dr. Ngozi Okonjo-Iweala: World Trade Organization, <a href="https://commons.wikimedia.org/wiki/File:Ngozi_Okonjo-Iweala_takes_over_as_new_WTO_Director-General,_1_March_2021_(50993534756)_(cropped).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0. Other photographs are illustrative stock images (Unsplash). Map data: GADM.</span></div>
 </footer>
 
 <div class="act" id="act" role="region" aria-label="Take action" data-tattr='{"aria-label":"act.label"}'><span data-t="act.label">Take action</span><a class="c" href="#join" data-interest="Give" data-t="opt.give">Give</a><a href="#join" data-interest="Volunteer" data-t="opt.volunteer">Volunteer</a><a href="#join" data-interest="Partner" data-t="opt.partner">Partner</a></div>
 
+<!-- Colour theme: always-available control on the right edge, plus a first-visit prompt. -->
+<div class="theme" id="theme" role="group" aria-label="Colour theme" data-tattr='{"aria-label":"theme.label"}'>
+  <div class="theme-tip" id="themeTip" role="dialog" aria-labelledby="themeTipT" hidden>
+    <button type="button" class="tt-x" id="themeTipX" aria-label="Close" data-tattr='{"aria-label":"nav.close"}'>×</button>
+    <p id="themeTipT" data-t="theme.title">View this site in</p>
+    <div class="tt-opts">
+      <button type="button" class="tt-opt" data-theme-set="green"><i class="dot-green"></i><span data-t="theme.green">Green</span></button>
+      <button type="button" class="tt-opt" data-theme-set="purple"><i class="dot-purple"></i><span data-t="theme.purple">Purple</span></button>
+    </div>
+  </div>
+  <button type="button" class="th-dot th-green" data-theme-set="green" aria-pressed="true" aria-label="Green" data-tattr='{"aria-label":"theme.green"}'></button>
+  <button type="button" class="th-dot th-purple" data-theme-set="purple" aria-pressed="false" aria-label="Purple" data-tattr='{"aria-label":"theme.purple"}'></button>
+</div>
+
 <!-- Cookie notice: appears a few seconds after arrival, once. -->
 <aside class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="ckT" aria-describedby="ckP" hidden>
   <h2 id="ckT" data-t="ck.title">Cookies</h2>
   <p id="ckP" data-t="ck.p">We use a few essential cookies to make this site work. With your OK, we also use cookies to understand how people use the site so we can improve it.</p>
-  <details><summary data-t="ck.learn">What does this mean?</summary><p data-t="ck.more">Necessary: remembers your language and this choice. Optional: anonymous statistics about visits. We never sell your data.</p></details>
+  <details><summary data-t="ck.learn">What does this mean?</summary><p data-t="ck.more">Necessary: remembers your language, your colour choice and this choice. Optional: anonymous statistics about visits. We never sell your data.</p></details>
   <div class="ck-act"><button type="button" class="ck-no" id="ckNo" data-t="ck.no">Only necessary</button><button type="button" class="ck-yes" id="ckYes" data-t="ck.yes">Accept</button></div>
 </aside>
 
@@ -159,7 +174,7 @@
   <div class="nl-back" data-nl-close></div>
   <div class="nl-card" role="dialog" aria-modal="true" aria-labelledby="nlT" tabindex="-1">
     <button class="nl-x" type="button" data-nl-close aria-label="Close" data-tattr='{"aria-label":"nav.close"}'>×</button>
-    <img class="nl-seal" src="assets/brand/ckf-seal.svg" alt="" width="64" height="64">
+    <span class="nl-seal seal" aria-hidden="true"></span>
     <span class="eyebrow" data-t="nl.eyebrow">Newsletter</span>
     <h2 id="nlT" data-t="nl.title">Join our newsletter</h2>
     <p data-t="nl.p">Get updates about our work in Ogwashi-Ukwu and beyond, and how you can help.</p>

@@ -110,6 +110,38 @@
   function tickInterest(val) { $$('#opts input').forEach(function (i) { if (i.value === val) i.checked = true; }); }
   $$('[data-interest]').forEach(function (a) { a.addEventListener('click', function () { tickInterest(a.getAttribute('data-interest')); }); });
 
+  /* ---------- colour theme: green (default) or purple ---------- */
+  var TH = 'ckf_theme', THSEEN = 'ckf_theme_seen', root = document.documentElement;
+  var tip = $('#themeTip'), tipTimer, favicon = $('#favicon'), metaTheme = $('meta[name="theme-color"]');
+  var THEMES = { green: { color: '#2F4B2A', icon: 'assets/brand/favicon.svg' }, purple: { color: '#3A2A57', icon: 'assets/brand/favicon-purple.svg' } };
+  function applyTheme(t, animate) {
+    t = t === 'purple' ? 'purple' : 'green';
+    if (animate && !reduce) { root.classList.add('theme-anim'); setTimeout(function () { root.classList.remove('theme-anim'); }, 700); }
+    root.setAttribute('data-theme', t);
+    $$('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
+    if (metaTheme) metaTheme.setAttribute('content', THEMES[t].color);
+    if (favicon) favicon.setAttribute('href', THEMES[t].icon);
+  }
+  function hideTip() {
+    clearTimeout(tipTimer); sset(THSEEN, '1');
+    if (tip.hidden) return; tip.classList.remove('show');
+    setTimeout(function () { tip.hidden = true; }, 500);
+  }
+  $$('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () { var t = b.getAttribute('data-theme-set'); sset(TH, t); applyTheme(t, true); hideTip(); });
+  });
+  $('#themeTipX').addEventListener('click', hideTip);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tip.hidden) hideTip(); });
+  applyTheme(sget(TH) === 'purple' ? 'purple' : 'green', false);
+  if (!sget(TH) && !sget(THSEEN)) { /* first visit: offer the choice */
+    setTimeout(function () {
+      if (sget(THSEEN) || sget(TH)) return;
+      tip.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tip.classList.add('show'); }); });
+      tipTimer = setTimeout(hideTip, 9000);
+    }, 1200);
+  }
+
   /* ---------- cookie notice ---------- */
   var CK = 'ckf_consent', consent = sget(CK); /* 'all' | 'necessary' | null */
   var cookieEl = $('#cookie');
@@ -185,7 +217,7 @@
   function nlTry() {
     if (!nlEligible() || nlOpen) return;
     /* never stack on top of the cookie notice, the menu, or a half-filled form */
-    var busy = !cookieEl.hidden || menu.classList.contains('open') || document.activeElement === form.elements.name || document.activeElement === form.elements.email || document.activeElement === form.elements.message;
+    var busy = !cookieEl.hidden || !tip.hidden || menu.classList.contains('open') || document.activeElement === form.elements.name || document.activeElement === form.elements.email || document.activeElement === form.elements.message;
     if (busy) { setTimeout(nlTry, 2500); return; }
     nlShow();
   }
