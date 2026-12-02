@@ -110,12 +110,12 @@
   function tickInterest(val) { $$('#opts input').forEach(function (i) { if (i.value === val) i.checked = true; }); }
   $$('[data-interest]').forEach(function (a) { a.addEventListener('click', function () { tickInterest(a.getAttribute('data-interest')); }); });
 
-  /* ---------- colour theme: green (default) or purple ---------- */
+  /* ---------- colour theme: burgundy (default) or purple ---------- */
   var TH = 'ckf_theme', THSEEN = 'ckf_theme_seen', root = document.documentElement;
   var tip = $('#themeTip'), tipTimer, favicon = $('#favicon'), metaTheme = $('meta[name="theme-color"]');
-  var THEMES = { green: { color: '#2F4B2A', icon: 'assets/brand/favicon.svg' }, purple: { color: '#3A2A57', icon: 'assets/brand/favicon-purple.svg' } };
+  var THEMES = { burgundy: { color: '#6B1A30', icon: 'assets/brand/favicon.svg' }, purple: { color: '#3A2A57', icon: 'assets/brand/favicon-purple.svg' } };
   function applyTheme(t, animate) {
-    t = t === 'purple' ? 'purple' : 'green';
+    t = t === 'purple' ? 'purple' : 'burgundy';
     if (animate && !reduce) { root.classList.add('theme-anim'); setTimeout(function () { root.classList.remove('theme-anim'); }, 700); }
     root.setAttribute('data-theme', t);
     $$('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
@@ -132,7 +132,7 @@
   });
   $('#themeTipX').addEventListener('click', hideTip);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tip.hidden) hideTip(); });
-  applyTheme(sget(TH) === 'purple' ? 'purple' : 'green', false);
+  applyTheme(sget(TH) === 'purple' ? 'purple' : 'burgundy', false);
   if (!sget(TH) && !sget(THSEEN)) { /* first visit: offer the choice */
     setTimeout(function () {
       if (sget(THSEEN) || sget(TH)) return;
